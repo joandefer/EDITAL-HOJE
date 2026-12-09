@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: editalhoje
+    runtime: docker
+    plan: starter
+    region: oregon
+    healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: editalhoje-sqlite
+      mountPath: /var/data
+      sizeGB: 2
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 3001
+      - key: DB_PATH
+        value: /var/data/editalhoje.db
+      - key: FORCE_HTTPS
+        value: "true"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: SITE_URL
+        value: https://editalhoje.com.br
+      - key: SCOUT_ENABLED
+        value: "true"
+      - key: SCOUT_HOURS_BRT
+        value: "8,13,19"
+      - key: ADMIN_EMAIL
+        value: admin@editalhoje.com.br
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ADSENSE_PUBLISHER_ID
+        sync: false
